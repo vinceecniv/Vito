@@ -115,6 +115,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 	<string>$VERSION</string>
 	<key>CFBundleVersion</key>
 	<string>$VERSION</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright (c) 2026 Vincent Blok</string>
+	<key>CFBundleGetInfoString</key>
+	<string>Vito $VERSION</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$MIN_MACOS</string>
 	<key>LSUIElement</key>
