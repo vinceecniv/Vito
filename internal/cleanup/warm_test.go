@@ -22,3 +22,20 @@ func TestWarmURL(t *testing.T) {
 		}
 	}
 }
+
+func TestEffort(t *testing.T) {
+	groq := "https://api.groq.com/openai/v1"
+	for _, c := range []struct {
+		cfg  config.Cleanup
+		want string
+	}{
+		{config.Cleanup{OpenAIBaseURL: groq, OpenAIModel: "openai/gpt-oss-120b"}, "low"},
+		{config.Cleanup{OpenAIBaseURL: groq, OpenAIModel: "openai/gpt-oss-20b", ReasoningEffort: "medium"}, "medium"},
+		{config.Cleanup{OpenAIBaseURL: groq, OpenAIModel: "qwen/qwen3.6-27b"}, ""},
+		{config.Cleanup{OpenAIBaseURL: "http://127.0.0.1:11434/v1", OpenAIModel: "gpt-oss:20b"}, ""},
+	} {
+		if got := Effort(c.cfg); got != c.want {
+			t.Errorf("Effort(%s, %q) = %q, want %q", c.cfg.OpenAIModel, c.cfg.ReasoningEffort, got, c.want)
+		}
+	}
+}

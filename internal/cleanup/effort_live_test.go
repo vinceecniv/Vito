@@ -9,8 +9,9 @@ package cleanup
 //	  go test ./internal/cleanup/ -run LiveEffort -v -timeout 30m
 //
 // VITO_EFFORT_N picks how many dictations (default 30), VITO_EFFORT_VARIANTS
-// which variants ("model@effort,…", default the configured model at its
-// default and at low). The texts and outputs go to VITO_EFFORT_OUT only.
+// which variants ("model@effort,…", default the configured model at medium
+// — Groq's own default — and at low). An empty effort means Vito's choice
+// (Effort). The texts and outputs go to VITO_EFFORT_OUT only.
 
 import (
 	"context"
@@ -59,7 +60,7 @@ func TestLiveEffort(t *testing.T) {
 	}
 	variants := os.Getenv("VITO_EFFORT_VARIANTS")
 	if variants == "" {
-		variants = base.OpenAIModel + "@," + base.OpenAIModel + "@low"
+		variants = base.OpenAIModel + "@medium," + base.OpenAIModel + "@low"
 	}
 
 	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(dbPath)+"?mode=ro")

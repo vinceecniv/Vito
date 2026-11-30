@@ -3455,7 +3455,7 @@
             <div data-adv>
             <label class="fld" data-help="reasoning">Thinking</label>
             <select id="s-openaireasoning">
-              <option value="">Let the model decide</option>
+              <option value="">Automatic</option>
               <option value="none">Off</option>
               <option value="minimal">Minimal</option>
               <option value="low">Low</option>
@@ -4532,7 +4532,6 @@ const TR = { nl: {
   "Copy this error message":"Kopieer deze foutmelding",
   "Copy error message":"Foutmelding kopiëren",
   "Thinking":"Denken",
-  "Let the model decide":"Model beslist",
   "Off":"Uit",
   "Minimal":"Minimaal",
   "Low":"Laag",
@@ -4541,7 +4540,7 @@ const TR = { nl: {
   "Qwen on Groq answers without thinking — fast and cheap. This is the right setting for cleanup.":"Qwen op Groq antwoordt zonder te denken — snel en goedkoop. Dit is de juiste instelling voor opschonen.",
   "Qwen on Groq thinks by default and can spend thousands of tokens on it, which makes cleanup fail. Choose “Off”.":"Qwen op Groq denkt standaard en kan daar duizenden tokens aan besteden, waardoor de opschoning mislukt. Kies “Uit”.",
   "gpt-oss on Groq accepts only low, medium or high — this value will be rejected.":"gpt-oss op Groq accepteert alleen laag, midden of hoog — deze waarde wordt geweigerd.",
-  "gpt-oss on Groq thinks briefly and keeps it out of the answer; it needs nothing set here.":"gpt-oss op Groq denkt kort en houdt dat buiten het antwoord; hier hoeft niets ingesteld te worden.",
+  "Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).":"Automatisch vraagt gpt-oss bij Groq om weinig na te denken: dezelfde opschoning, ongeveer twee keer zo snel als Groq's eigen standaard (medium).",
   "Vito sends this value as “reasoning_effort”. An endpoint that doesn't know it answers with an error.":"Vito stuurt deze waarde mee als “reasoning_effort”. Een endpoint dat die niet kent, antwoordt met een fout.",
   "Details":"Details",
   "That dictation is no longer in the history.":"Dat dictaat staat niet meer in de geschiedenis.",
@@ -9983,7 +9982,9 @@ function updateReasoningNote(){
   } else if (groq && model.includes("gpt-oss")) {
     msg = sel.value === "none" || sel.value === "minimal"
       ? t("gpt-oss on Groq accepts only low, medium or high — this value will be rejected.")
-      : t("gpt-oss on Groq thinks briefly and keeps it out of the answer; it needs nothing set here.");
+      : sel.value === ""
+        ? t("Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).")
+        : "";
   } else if (sel.value) {
     msg = t("Vito sends this value as “reasoning_effort”. An endpoint that doesn't know it answers with an error.");
   }
@@ -16390,7 +16391,7 @@ const HELP = {
   cleanupprovider:{nl:"Welke dienst de opschoning doet: Anthropic (Claude), of een OpenAI-compatibel endpoint (Groq, OpenAI, of een lokaal model). Groq heeft een gratis tier (rate-limited, dagelijkse tokenlimiet) en traint niet op je data — samen met het gratis startkrediet van de spraakherkenning kun je zo volledig gratis beginnen.",en:"Which service does the cleanup: Anthropic (Claude), or any OpenAI-compatible endpoint (Groq, OpenAI, or a local model). Groq has a free tier (rate-limited, daily token limit) and doesn't train on your data — together with speech recognition's free starting credit you can begin entirely for free."},
   cleanuppreset:{nl:"Snelle voorinstelling die het endpoint en een passend model invult. 'Groq' gebruikt Groq's gratis tier; 'Lokaal / eigen endpoint' is voor je eigen (bijv. lokaal draaiende) OpenAI-compatibele server.",en:"A quick preset that fills the endpoint and a sensible model. 'Groq' uses Groq's free tier; 'Local / custom endpoint' is for your own (e.g. locally running) OpenAI-compatible server."},
   prompts:{nl:"De instructies die Vito aan het model geeft bij het opschonen. De sets van Vito zelf staan er altijd bij en zijn niet te wijzigen — maak er een kopie van (of van een eigen set) en pas die aan. Ze verschillen bewust van elkaar: vergelijk 'Letterlijk' met 'Zakelijk' en je ziet meteen aan welke knoppen je kunt draaien. Eén regel blijft altijd staan, ook bij een eigen set: dat er alléén de opgeschoonde tekst terugkomt, zonder commentaar of aanhalingstekens. Zonder die afspraak zou het model 'Hier is je tekst:' kunnen antwoorden en typt Vito dat gewoon bij je cursor.",en:"The instructions Vito gives the model when cleaning up. Vito's own sets are always there and can't be changed — copy one (or one of your own) and edit that. They differ on purpose: compare 'Verbatim' with 'Business writing' and you can see which knobs there are to turn. One line always stays, custom set or not: that only the cleaned text comes back, with no commentary or quotes. Without that agreement the model could answer 'Here is your text:' and Vito would type it straight at your cursor."},
-  reasoning:{nl:"Sommige modellen 'denken' eerst hardop voordat ze antwoorden. Dat denken kost outputtokens en tijd — en als het je hele budget opmaakt, komt het antwoord er niet meer en mislukt de opschoning. Voor opschonen heb je dat denken niet nodig. Welke waarden werken verschilt per endpoint én per model: Groq accepteert 'Uit' voor Qwen, maar voor gpt-oss alleen laag/midden/hoog. Weet je het niet, laat het dan op 'Model beslist' — dan stuurt Vito niets mee.",en:"Some models 'think' out loud before answering. That thinking costs output tokens and time — and if it uses up the whole budget, the answer never arrives and cleanup fails. Cleanup doesn't need it. Which values work differs per endpoint and per model: Groq accepts 'Off' for Qwen, but only low/medium/high for gpt-oss. When in doubt leave it on 'Let the model decide' — then Vito sends nothing at all."},
+  reasoning:{nl:"Sommige modellen 'denken' eerst hardop voordat ze antwoorden. Dat denken kost outputtokens en tijd — en als het je hele budget opmaakt, komt het antwoord er niet meer en mislukt de opschoning. Voor opschonen heb je dat denken niet nodig. Welke waarden werken verschilt per endpoint én per model: Groq accepteert 'Uit' voor Qwen, maar voor gpt-oss alleen laag/midden/hoog. Weet je het niet, laat het dan op 'Automatisch': Vito stuurt dan niets mee, behalve 'laag' voor gpt-oss bij Groq — even goed voor opschonen en twee keer zo snel.",en:"Some models 'think' out loud before answering. That thinking costs output tokens and time — and if it uses up the whole budget, the answer never arrives and cleanup fails. Cleanup doesn't need it. Which values work differs per endpoint and per model: Groq accepts 'Off' for Qwen, but only low/medium/high for gpt-oss. When in doubt leave it on 'Automatic': Vito then sends nothing, except 'low' for gpt-oss on Groq — as good for cleanup and twice as fast."},
   openaibaseurl:{nl:"De base-URL van het OpenAI-compatibele endpoint, bijv. Groq https://api.groq.com/openai/v1, of een lokaal model op http://localhost:11434/v1. Bij een lokaal endpoint verlaat je opschoning je computer nooit — maximale privacy.",en:"The base URL of the OpenAI-compatible endpoint, e.g. Groq https://api.groq.com/openai/v1, or a local model at http://localhost:11434/v1. With a local endpoint your cleanup never leaves your computer — maximum privacy."},
   openaikey:{nl:"De API-key voor dit endpoint. Een lokaal draaiend model heeft er vaak geen nodig — laat het veld dan leeg.",en:"The API key for this endpoint. A locally running model often needs none — leave it empty in that case."},
   openaimodel:{nl:"Welk model op dit endpoint de opschoning doet, bijv. openai/gpt-oss-120b. Modellen met het label \u2018preview\u2019 worden door de aanbieder niet gegarandeerd en kunnen verdwijnen.",en:"Which model on this endpoint does the cleanup, e.g. openai/gpt-oss-120b. Models badged \u2018preview\u2019 are not guaranteed by the provider and can disappear."},
