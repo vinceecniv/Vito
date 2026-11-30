@@ -50,8 +50,7 @@ func ydotoolInject(cfg config.Injection, mode Mode, text string) error {
 			return fmt.Errorf("ydotool key (is ydotoold running?): %w: %s", err, strings.TrimSpace(string(out)))
 		}
 		if cfg.RestoreClipboard && prevOK {
-			time.Sleep(time.Duration(cfg.RestoreDelayMS) * time.Millisecond)
-			_ = copyText(prev) // best effort
+			restoreLater(cfg.RestoreDelayMS, text, prev, readClipboardText, copyText)
 		}
 		return nil
 	}

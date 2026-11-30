@@ -3,6 +3,9 @@ package inject
 
 import (
 	"fmt"
+	"strings"
+	"sync"
+	"time"
 
 	"vito/internal/config"
 )
@@ -29,6 +32,7 @@ func SelectMode(cfg config.Injection) Mode {
 // Inject puts text at the cursor per the configured mode. It returns the mode
 // actually used so callers can word the notification.
 func Inject(cfg config.Injection, text string) (Mode, error) {
+	restores.Wait() // the previous paste's clipboard is back before this one is used
 	if text == "" {
 		return "", fmt.Errorf("nothing to inject")
 	}
@@ -59,4 +63,24 @@ func Inject(cfg config.Injection, text string) (Mode, error) {
 		_ = pressEnter()
 	}
 	return mode, nil
+}
+
+// restores counts clipboard restores still waiting to run (restoreLater).
+var restores sync.WaitGroup
+
+// restoreLater puts the user's own clipboard back once the app has had time
+// to read the pasted text — in the background, so the dictation is done the
+// moment the paste is sent instead of a RestoreDelay later. The next Inject
+// and ReadClipboard wait for it. If the clipboard no longer holds the pasted
+// text (the user copied something meanwhile), it is left alone.
+func restoreLater(delayMS int, pasted, prev string, read func() (string, bool), write func(string) error) {
+	restores.Add(1)
+	go func() {
+		defer restores.Done()
+		time.Sleep(time.Duration(delayMS) * time.Millisecond)
+		if cur, ok := read(); ok && strings.TrimSpace(cur) != strings.TrimSpace(pasted) {
+			return
+		}
+		_ = write(prev) // best effort
+	}()
 }

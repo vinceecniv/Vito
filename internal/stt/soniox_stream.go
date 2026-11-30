@@ -172,7 +172,10 @@ func (s *sonioxStream) run(ctx context.Context, cfg config.STT) {
 		return
 	}
 	conn.SetReadLimit(1 << 20)
-	defer conn.Close(websocket.StatusNormalClosure, "")
+	// The close handshake (a frame each way, up to 5 s per side) runs on its
+	// own: the transcript is in hand by then, and Finish — which waits for
+	// done — need not wait for the goodbye as well.
+	defer func() { go conn.Close(websocket.StatusNormalClosure, "") }()
 
 	start := sonioxConfig{
 		APIKey:      cfg.SonioxAPIKey,
