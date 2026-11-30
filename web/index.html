@@ -8825,6 +8825,77 @@ const MASCOT_CSS = `
 .vmascot[data-pose="roll"] .vm-tilt{transform:rotate(-4deg)}
 @keyframes vmRoll{0%,100%{transform:translate(0,0)} 15%{transform:translate(-3.8px,0)} 35%{transform:translate(-2.7px,-3.8px)}
   50%{transform:translate(0,-4.6px)} 65%{transform:translate(2.7px,-3.8px)} 82%{transform:translate(3.8px,0)}}
+.vmascot .vm-eyes-heart,.vmascot .vm-puff,.vmascot .vm-ball,.vmascot .vm-hearts,.vmascot .vm-cloud,.vmascot .vm-drops,.vmascot .vm-hic{display:none}
+/* sneezing: the build-up (twice), then the sneeze, a puff of mist */
+.vmascot[data-pose="sneeze"] .vm-eyes-open,.vmascot[data-pose="sneeze"] .vm-smile{display:none}
+.vmascot[data-pose="sneeze"] .vm-eyes-shut,.vmascot[data-pose="sneeze"] .vm-mouth-o,.vmascot[data-pose="sneeze"] .vm-puff{display:inline}
+.vmascot[data-pose="sneeze"] .vm-brows{display:inline;animation:vmSnzBrow 3s ease-in 1 both}
+.vmascot[data-pose="sneeze"] .vm-tilt{animation:vmSnzHead 3s 1 both}
+.vmascot[data-pose="sneeze"] .vm-mouth-o{transform-box:fill-box;transform-origin:center;animation:vmSnzMouth 3s 1 both}
+.vmascot[data-pose="sneeze"] .vm-puff circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:vmPuff 1.3s ease-out 1 1.65s both}
+@keyframes vmSnzHead{0%{transform:rotate(0)} 20%{transform:rotate(-4deg) translateY(-1px)} 32%{transform:rotate(-2deg)} 50%{transform:rotate(-9deg) translateY(-3px)}
+  54%{transform:rotate(-10deg) translateY(-4px)} 57%{transform:rotate(7deg) translateY(4px) scale(1.05,.93)} 66%{transform:rotate(2deg) translateY(1px)} 74%{transform:rotate(-2deg)} 82%,100%{transform:rotate(0)}}
+@keyframes vmSnzBrow{0%{transform:translateY(0)} 50%{transform:translateY(-4px)} 56%{transform:translateY(-5px)} 60%,100%{transform:translateY(0)}}
+@keyframes vmSnzMouth{0%{transform:scale(.6)} 20%{transform:scale(1.1,1.3)} 32%{transform:scale(.8)} 54%{transform:scale(1.5,1.9)} 58%{transform:scale(.4,.3)} 70%,100%{transform:scale(.7,.6)}}
+@keyframes vmPuff{0%{transform:translate(0,0) scale(.3);opacity:0} 10%{opacity:.95} 100%{transform:translate(var(--bx),var(--by)) scale(1.4);opacity:0}}
+/* keepy-uppy: a ball bounced on his head, eyes on the ball */
+.vmascot[data-pose="ball"] .vm-ball{display:inline;animation:vmBallUp 1s 4 both}
+.vmascot[data-pose="ball"] .vm-ball-spin{transform-box:fill-box;transform-origin:center;animation:vmGear .9s linear infinite}
+.vmascot[data-pose="ball"] .vm-pupil{transform:translate(0,-4.5px)}
+.vmascot[data-pose="ball"] .vm-brows{display:inline;transform:translateY(-2px)}
+.vmascot[data-pose="ball"] .vm-body{animation:vmHeader 1s ease-in-out 4}
+@keyframes vmBallUp{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)} 50%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.6,0,.8,.4)} 100%{transform:translateY(0)}}
+@keyframes vmHeader{0%,100%{transform:translateY(-3px) scale(.98,1.03)} 12%{transform:translateY(1px) scale(1.04,.96)} 30%,80%{transform:translateY(0) scale(1,1)}}
+/* the hiccups: three jolts, eyes wide, a bubble each time */
+.vmascot[data-pose="hiccup"] .vm-smile{display:none}
+.vmascot[data-pose="hiccup"] .vm-mouth-o,.vmascot[data-pose="hiccup"] .vm-hic{display:inline}
+.vmascot[data-pose="hiccup"] .vm-mouth-o{transform-box:fill-box;transform-origin:center;animation:vmHicMouth 3.2s 1 both}
+.vmascot[data-pose="hiccup"] .vm-body{animation:vmHic 3.2s 1}
+.vmascot[data-pose="hiccup"] .vm-eye{transform-box:fill-box;transform-origin:center;animation:vmHicEye 3.2s 1}
+.vmascot[data-pose="hiccup"] .vm-brows{display:inline;animation:vmHicBrow 3.2s 1}
+.vmascot[data-pose="hiccup"] .vm-hic circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:vmHicBub 1s ease-out 1 .55s both}
+.vmascot[data-pose="hiccup"] .vm-hic circle:nth-child(2){animation-delay:1.45s}
+.vmascot[data-pose="hiccup"] .vm-hic circle:nth-child(3){animation-delay:2.35s}
+@keyframes vmHic{0%,16%,23%,44%,51%,72%,79%,100%{transform:translateY(0) scale(1,1)} 18.5%,46.5%,74.5%{transform:translateY(-9px) scale(.95,1.07)}}
+@keyframes vmHicEye{0%,16%,24%,44%,52%,72%,80%,100%{transform:scale(1)} 18.5%,46.5%,74.5%{transform:scale(1.18)}}
+@keyframes vmHicMouth{0%,16%,24%,44%,52%,72%,80%,100%{transform:scale(.55,.45)} 18.5%,46.5%,74.5%{transform:scale(1.2,1.3)}}
+@keyframes vmHicBrow{0%,16%,24%,44%,52%,72%,80%,100%{transform:translateY(0)} 18.5%,46.5%,74.5%{transform:translateY(-4px)}}
+@keyframes vmHicBub{0%{transform:translate(0,0) scale(.3);opacity:0} 15%,60%{opacity:1} 100%{transform:translate(44px,-8px) scale(1.3);opacity:0}}
+/* in love: heart eyes beating, blushing, hearts floating up */
+.vmascot[data-pose="love"] .vm-eyes-open{display:none}
+.vmascot[data-pose="love"] .vm-eyes-heart,.vmascot[data-pose="love"] .vm-hearts{display:inline}
+.vmascot[data-pose="love"] .vm-eyes-heart path{transform-box:fill-box;transform-origin:center;animation:vmBeat .6s ease-in-out 6}
+.vmascot[data-pose="love"] .vm-cheek{transform:scale(1.35)}
+.vmascot[data-pose="love"] .vm-tilt{animation:vmSway 1.8s ease-in-out 2}
+.vmascot[data-pose="love"] .vm-hearts path{transform-box:fill-box;transform-origin:center;opacity:0;animation:vmHeartUp 1.8s ease-out 2}
+.vmascot[data-pose="love"] .vm-hearts path:nth-child(2){animation-delay:.6s}
+.vmascot[data-pose="love"] .vm-hearts path:nth-child(3){animation-delay:1.2s}
+@keyframes vmBeat{0%,100%{transform:scale(1)} 30%{transform:scale(1.25)} 50%{transform:scale(.95)}}
+@keyframes vmHeartUp{0%{transform:translate(0,0) scale(.4);opacity:0} 20%{opacity:1} 100%{transform:translate(var(--bx),var(--by)) scale(1.1);opacity:0}}
+/* a rain cloud of his own: glum and wet, then shaken off, and a smile again */
+.vmascot[data-pose="rain"] .vm-cloud,.vmascot[data-pose="rain"] .vm-drops{display:inline}
+.vmascot[data-pose="rain"] .vm-cloud{animation:vmCloud 4.3s ease-in-out 1 both}
+.vmascot[data-pose="rain"] .vm-drops .vm-rd{opacity:0;animation:vmRain .55s linear 4 .4s}
+.vmascot[data-pose="rain"] .vm-drops .vm-rd:nth-child(2){animation-delay:.55s}
+.vmascot[data-pose="rain"] .vm-drops .vm-rd:nth-child(3){animation-delay:.7s}
+.vmascot[data-pose="rain"] .vm-drops .vm-rd:nth-child(4){animation-delay:.85s}
+.vmascot[data-pose="rain"] .vm-drops .vm-fly{opacity:0;animation:vmFling .8s ease-out 1 2.85s both}
+.vmascot[data-pose="rain"] .vm-pupil{transform:translate(0,-3.5px)}
+.vmascot[data-pose="rain"] .vm-hair rect{animation:none;transform:scaleY(.8)}
+.vmascot[data-pose="rain"] .vm-flat{display:inline;animation:vmRainGlum 4.3s 1 both}
+.vmascot[data-pose="rain"] .vm-smile{animation:vmRainSmile 4.3s 1 both}
+.vmascot[data-pose="rain"] .vm-brows{display:inline;animation:vmRainGlum 4.3s 1 both}
+.vmascot[data-pose="rain"] .vm-brows path{transform-box:fill-box;transform-origin:center}
+.vmascot[data-pose="rain"] .vm-brows path:first-child{transform:rotate(-14deg)}
+.vmascot[data-pose="rain"] .vm-brows path:last-child{transform:rotate(14deg)}
+.vmascot[data-pose="rain"] .vm-tilt{animation:vmShakeOff 4.3s 1 both}
+@keyframes vmCloud{0%{transform:translateY(-14px);opacity:0} 10%,58%{transform:translateY(0);opacity:1} 68%,100%{transform:translateY(-10px);opacity:0}}
+@keyframes vmRain{0%{transform:translateY(0);opacity:0} 15%{opacity:.9} 100%{transform:translateY(14px);opacity:0}}
+@keyframes vmFling{0%{transform:translate(0,0);opacity:0} 10%{opacity:1} 100%{transform:translate(var(--bx),var(--by));opacity:0}}
+@keyframes vmRainGlum{0%,80%{opacity:1} 88%,100%{opacity:0}}
+@keyframes vmRainSmile{0%,80%{opacity:0} 88%,100%{opacity:1}}
+@keyframes vmShakeOff{0%,64%{transform:rotate(0)} 67%{transform:rotate(-12deg)} 70%{transform:rotate(12deg)} 73%{transform:rotate(-11deg)} 76%{transform:rotate(10deg)}
+  79%{transform:rotate(-7deg)} 82%{transform:rotate(5deg)} 86%,100%{transform:rotate(0)}}
 /* following the pointer (vmFollow sets --px/--py) */
 .vmascot[data-look="1"] .vm-pupil{transform:translate(var(--px,0px),var(--py,0px));transition:transform .08s}
 /* the pointer near his mouth: open wide, as if to take a bite */
@@ -9237,6 +9308,9 @@ function mascotSVG(outfit){
     <g class="vm-crumbs" fill="#C98A4B"><circle cx="55" cy="108" r="1.2"/><circle cx="62" cy="110" r="1"/><circle cx="66" cy="107" r="1.1"/></g>
     <g class="vm-sweat"><path d="M107 62 q4.5 8 0 11 q-4.5 -3 0 -11z" fill="#7CC8FF"/></g>
     <g class="vm-sweat2"><path d="M13 65 q4 7 0 10 q-4 -3 0 -10z" fill="#7CC8FF"/></g>
+    <g class="vm-eyes-heart" fill="#FF4D6D" stroke="#D62E50" stroke-width="1.4" stroke-linejoin="round"><path d="M45 77.5 C31.4 67.3 37.4 57.1 45 64.8 C52.6 57.1 58.6 67.3 45 77.5 Z"/><path d="M75 77.5 C61.4 67.3 67.3 57.1 75 64.8 C82.7 57.1 88.6 67.3 75 77.5 Z"/></g>
+    <g class="vm-puff" fill="#fff" stroke="#B5D3EE" stroke-width="1.3"><circle cx="60" cy="93" r="4" style="--bx:-24px;--by:10px"/><circle cx="60" cy="93" r="5" style="--bx:-10px;--by:16px"/><circle cx="60" cy="93" r="5.5" style="--bx:6px;--by:18px"/><circle cx="60" cy="93" r="4.5" style="--bx:20px;--by:12px"/><circle cx="60" cy="93" r="3.5" style="--bx:30px;--by:4px"/></g>
+    <g class="vm-hic" fill="rgba(255,255,255,.8)" stroke="#8CC8F5" stroke-width="1.4"><circle cx="64" cy="89" r="4.2"/><circle cx="64" cy="89" r="5"/><circle cx="64" cy="89" r="3.8"/></g>
     ${vmWorn("face", outfit)}
     </g>
     ${vmWorn("body", outfit)}
@@ -9247,6 +9321,10 @@ function mascotSVG(outfit){
   <g class="vm-notes" style="fill:var(--violet)" font-size="21" font-weight="700"><text x="102" y="80">♪</text><text x="108" y="68">♫</text><text x="100" y="62">♪</text></g>
   <g class="vm-dots" style="fill:var(--violet-l)"><circle cx="103" cy="42" r="3"/><circle cx="109" cy="32" r="4"/><circle cx="114" cy="19" r="5"/></g>
   <g class="vm-spark" fill="#FFC94D"><path d="M12 36 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M106 30 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M100 90 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z"/></g>
+  <g class="vm-ball"><g class="vm-ball-spin"><circle cx="60" cy="25" r="7" fill="#FFC94D" stroke="#D89A1E" stroke-width="1.2"/><path d="M53.3 23.4 Q60 18.6 66.7 23.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M53.3 26.6 Q60 31.4 66.7 26.6" fill="none" style="stroke:var(--coral)" stroke-width="1.6" stroke-linecap="round"/></g></g>
+  <g class="vm-hearts"><path d="M102 78 C92.4 70.8 96.6 63.6 102 69 C107.4 63.6 111.6 70.8 102 78 Z" style="fill:var(--coral);--bx:6px;--by:-34px"/><path d="M17 73 C9 67 12.5 61 17 65.5 C21.5 61 25 67 17 73 Z" fill="#F472B6" style="--bx:-6px;--by:-30px"/><path d="M98 58.5 C90.8 53.1 94 47.7 98 51.8 C102 47.7 105.2 53.1 98 58.5 Z" style="fill:var(--violet-l);--bx:10px;--by:-26px"/></g>
+  <g class="vm-cloud" fill="#D3DAE6" stroke="#AEB8C8" stroke-width="1.2" stroke-linejoin="round"><path d="M46 16 a6 6 0 0 1 5 -8 a8.5 8.5 0 0 1 16 -1 a6.5 6.5 0 0 1 8 9 z"/></g>
+  <g class="vm-drops" fill="#7CC8FF"><path class="vm-rd" d="M51 19 q1.8 3.2 0 4.6 q-1.8 -1.4 0 -4.6z"/><path class="vm-rd" d="M58 19 q1.8 3.2 0 4.6 q-1.8 -1.4 0 -4.6z"/><path class="vm-rd" d="M65 19 q1.8 3.2 0 4.6 q-1.8 -1.4 0 -4.6z"/><path class="vm-rd" d="M71 18 q1.8 3.2 0 4.6 q-1.8 -1.4 0 -4.6z"/><circle class="vm-fly" cx="60" cy="66" r="2.2" style="--bx:-44px;--by:-12px"/><circle class="vm-fly" cx="60" cy="66" r="1.8" style="--bx:-40px;--by:10px"/><circle class="vm-fly" cx="60" cy="66" r="2.2" style="--bx:44px;--by:-10px"/><circle class="vm-fly" cx="60" cy="66" r="1.8" style="--bx:42px;--by:12px"/><circle class="vm-fly" cx="60" cy="66" r="1.6" style="--bx:-30px;--by:-30px"/><circle class="vm-fly" cx="60" cy="66" r="1.6" style="--bx:30px;--by:-30px"/></g>
   <g class="vm-zzz" style="fill:var(--violet-l)" font-family="'Baloo 2',sans-serif" font-weight="800"><text x="100" y="46" font-size="13">z</text><text x="105" y="36" font-size="16">z</text><text x="110" y="25" font-size="19">Z</text></g>
 </svg>`;
 }
@@ -9319,7 +9397,8 @@ function vmFlash(kind, ms){
 // Gestures last 1.5 s; the acts below (in ms) a few seconds. A third of the
 // time it is an act, and after a few quiet minutes mostly a yawn.
 const VM_GESTURES = ["look-l", "look-r", "wink", "hop", "tilt"];
-const VM_ACTS = { bounce: 2300, eat: 3500, bubbles: 3900, yawn: 2700, hum: 4000, party: 3100, sing: 4000, spin: 3100, cross: 2000, roll: 1800 };
+const VM_ACTS = { bounce: 2300, eat: 3500, bubbles: 3900, yawn: 2700, hum: 4000, party: 3100, sing: 4000, spin: 3100, cross: 2000, roll: 1800,
+  sneeze: 3100, ball: 4100, hiccup: 3300, love: 3700, rain: 4400 };
 let vmPoseTimer = null;
 function vmPose(name){
   clearTimeout(vmPoseTimer);
