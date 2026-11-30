@@ -1754,7 +1754,12 @@
   .wd-none { display:flex; align-items:center; justify-content:center; width:52px; height:56px; font-size:26px; color:var(--text3); }
   .wd-lock { position:absolute; top:22px; left:50%; transform:translateX(-50%); color:var(--text2); }
   .wd-lock svg { width:18px; height:18px; }
-  .wd-nm { text-align:center; line-height:1.25; min-height:2.5em; display:flex; align-items:center; }
+  .wd-nm { text-align:center; line-height:1.25; min-height:2.5em; display:flex; align-items:center; justify-content:center; max-width:100%; }
+  /* A long name ("Kerstmannenbaard") breaks — hyphenated where the language
+     allows — instead of running out of its tile; past three lines it ends in
+     an ellipsis (the tooltip has it whole). */
+  .wd-nm > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+    overflow-wrap:anywhere; hyphens:auto; -webkit-hyphens:auto; }
   .wd-pop { display:flex; align-items:center; gap:10px; }
   .wd-pop-vm { width:40px; height:44px; flex:none; }
   .ach-progress { margin:2px 0 22px; }
@@ -4293,10 +4298,10 @@ const TR = { nl: {
   "Dress up Vito":"Vito aankleden","Dress up":"Aankleden","Full screen":"Volledig scherm","Unlock more by earning achievements.":"Verdien prestaties om meer vrij te spelen.",
   "On the head":"Op het hoofd","Glasses":"Bril","Earrings":"Oorbellen","Necklace":"Ketting","Face paint":"Schmink",
   "{n} achievements":"{n} prestaties","Unlocks with {name}":"Komt vrij met {name}","New in Vito's wardrobe: {name}":"Nieuw in Vito's kast: {name}",
-  "Round glasses":"Ronde bril","Sunglasses":"Zonnebril","Heart glasses":"Hartjesbril","Monocle":"Monocle","Freckles":"Sproetjes",
-  "Glitter":"Glitter","Heart cheeks":"Hartjeswangen","Moustache":"Snor","Bow":"Strik","Party hat":"Feesthoed","Crown":"Kroon",
-  "Nightcap":"Slaapmuts","Headphones":"Koptelefoon","Wizard hat":"Tovenaarshoed","Hoop earrings":"Oorringetjes",
-  "Star earrings":"Sterretjes","Pearl necklace":"Parelketting","Gold chain":"Gouden ketting",
+  "Round glasses":"Ronde bril","Sunglasses":"Zonnebril","Heart glasses":"Hartjes\u00ADbril","Monocle":"Monocle","Freckles":"Sproetjes",
+  "Glitter":"Glitter","Heart cheeks":"Hartjes\u00ADwangen","Moustache":"Snor","Bow":"Strik","Party hat":"Feesthoed","Crown":"Kroon",
+  "Nightcap":"Slaapmuts","Headphones":"Kop\u00ADtelefoon","Wizard hat":"Tovenaars\u00ADhoed","Hoop earrings":"Oor\u00ADringetjes",
+  "Star earrings":"Sterretjes","Pearl necklace":"Parel\u00ADketting","Gold chain":"Gouden ketting",
   "Keep using Vito to uncover this one.":"Blijf Vito gebruiken om deze te ontdekken.",
   "Unlocked {d}":"Behaald op {d}",
   "Unlocked":"Behaald",
@@ -5346,22 +5351,22 @@ const TR = { nl: {
   "Stubble":"Stoppels",
   "Goatee":"Sik",
   "Full beard":"Volle baard",
-  "Viking beard":"Vikingbaard",
-  "Santa beard":"Kerstmannenbaard",
-  "Wizard beard":"Tovenaarsbaard",
+  "Viking beard":"Viking\u00ADbaard",
+  "Santa beard":"Kerstmannen\u00ADbaard",
+  "Wizard beard":"Tovenaars\u00ADbaard",
   "Handlebar moustache":"Krulsnor",
   "Cowboy hat":"Cowboyhoed",
   "Chef's hat":"Koksmuts",
   "Viking helmet":"Vikinghelm",
-  "Propeller cap":"Propellerpet",
-  "Halo":"Stralenkrans",
-  "Flower crown":"Bloemenkrans",
+  "Propeller cap":"Propeller\u00ADpet",
+  "Halo":"Stralen\u00ADkrans",
+  "Flower crown":"Bloemen\u00ADkrans",
   "3D glasses":"3D-bril",
-  "Star glasses":"Sterrenbril",
-  "Hero mask":"Heldenmasker",
+  "Star glasses":"Sterren\u00ADbril",
+  "Hero mask":"Helden\u00ADmasker",
   "Bow tie":"Vlinderdas",
   "Scarf":"Sjaal",
-  "Cherry earrings":"Kersenoorbellen",
+  "Cherry earrings":"Kersen\u00ADoorbellen",
   "Clown nose":"Clownsneus",
   "Whiskers":"Snorharen",
   // The introduction (onboarding)
@@ -9121,7 +9126,7 @@ function renderWardrobe(){
       return `<button type="button" class="wd-opt${on ? " sel" : ""}${open ? "" : " locked"}" data-slot="${slot}" data-k="${k || ""}"` +
         ` aria-pressed="${on}" data-tip-text="${escapeHtml(tip)}"${open ? "" : " disabled"}>` +
         (k ? small(k) : `<span class="wd-none">∅</span>`) + (open ? "" : `<span class="wd-lock">${ICON_LOCK_SM}</span>`) +
-        `<span class="wd-nm">${escapeHtml(open ? name : vmUnlockText(k))}</span></button>`;
+        `<span class="wd-nm"><span>${escapeHtml(open ? name : vmUnlockText(k))}</span></span></button>`;
     };
     rows += `<div class="wd-slot"><div class="wd-slot-h">${t(label)}</div><div class="wd-opts">${opt("")}${keys.map(opt).join("")}</div></div>`;
   }
