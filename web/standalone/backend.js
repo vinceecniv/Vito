@@ -811,9 +811,10 @@ registerProcessor("vito-pcm",P)`;
       }
       const req = { model: cl.openai_model, temperature: 0, max_tokens: maxTokens(text),
         messages: [{ role: "system", content: systemPrompt(cl, instruction) }, { role: "user", content: userPrompt(text, language) }] };
-      // As cleanup.Effort in the app: "low" for gpt-oss on Groq unless set.
-      const effort = cl.reasoning_effort ||
-        (/groq\.com/i.test(cl.openai_base_url || "") && /gpt-oss/i.test(cl.openai_model || "") ? "low" : "");
+      // As cleanup.Effort in the app: "low" for gpt-oss on Groq unless set —
+      // for a plain cleanup; a spoken command keeps the provider's default.
+      const effort = cl.reasoning_effort || (!instruction &&
+        /groq\.com/i.test(cl.openai_base_url || "") && /gpt-oss/i.test(cl.openai_model || "") ? "low" : "");
       if (effort) req.reasoning_effort = effort;
       resp = await fetch(cl.openai_base_url.replace(/\/+$/, "") + "/chat/completions", { method: "POST", signal: ctl.signal,
         headers: Object.assign({ "Content-Type": "application/json" }, cl.openai_key ? { Authorization: "Bearer " + cl.openai_key } : {}),

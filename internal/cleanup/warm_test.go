@@ -39,3 +39,13 @@ func TestEffort(t *testing.T) {
 		}
 	}
 }
+
+func TestEffortForCommand(t *testing.T) {
+	c := NewOpenAICleaner(config.Cleanup{OpenAIBaseURL: "https://api.groq.com/openai/v1", OpenAIModel: "openai/gpt-oss-20b"})
+	if got := c.effortFor(""); got != "low" {
+		t.Errorf("plain cleanup: %q, want low", got)
+	}
+	if got := c.effortFor("vat samen"); got != "" {
+		t.Errorf("command: %q, want the provider's default", got)
+	}
+}

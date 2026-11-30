@@ -3449,7 +3449,7 @@
             <label class="fld" data-help="openaimodel">Model</label>
             <div class="flagsel modelcombo" id="modelcombo">
               <span class="mdl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>
-              <input type="text" id="s-openaimodel" placeholder="openai/gpt-oss-120b" autocomplete="off">
+              <input type="text" id="s-openaimodel" placeholder="openai/gpt-oss-20b" autocomplete="off">
               <div class="flagsel-list" id="modelcombo-list"></div>
             </div>
             <div data-adv>
@@ -6892,7 +6892,7 @@ function syncCleanupUI(){
 }
 // A preset prefills the endpoint + a sensible model; "local" leaves them to edit.
 function applyCleanupPreset(v){
-  if (v === "groq")   { $("s-openaibaseurl").value = "https://api.groq.com/openai/v1"; $("s-openaimodel").value = "openai/gpt-oss-120b"; $("s-openaikey").placeholder = "gsk_…"; }
+  if (v === "groq")   { $("s-openaibaseurl").value = "https://api.groq.com/openai/v1"; $("s-openaimodel").value = "openai/gpt-oss-20b"; $("s-openaikey").placeholder = "gsk_…"; }
   else if (v === "openai") { $("s-openaibaseurl").value = "https://api.openai.com/v1"; $("s-openaimodel").value = "gpt-5.6-luna"; $("s-openaikey").placeholder = "sk-…"; }
   else { $("s-openaikey").placeholder = "(often none for a local model)"; } // local: keep what's there
   syncCleanupUI();
@@ -6982,7 +6982,7 @@ const CLEANUP_MODEL_PRESETS = {
   // Not listed: groq/compound and compound-mini. They decide for themselves
   // whether to web-search or run code, and a dictation that happens to sound
   // like a question could come back answered instead of tidied.
-  groq:   ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.6-27b", "minimaxai/minimax-m2.7"],
+  groq:   ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.6-27b", "minimaxai/minimax-m2.7"],
   // The GPT-5.6 family supersedes the 4o line: luna is the high-volume budget
   // model, terra balances, sol is the frontier one. gpt-4o-mini stays because it
   // is not deprecated and is still the cheapest of the four ($0.15/$0.60 against

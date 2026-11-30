@@ -397,7 +397,8 @@ type OpenAICleaner struct {
 	key     string
 	model   string
 	name    string // display name for errors/credit (Groq, OpenAI, Local model, …)
-	effort  string // reasoning_effort, sent only when set
+	effort  string // reasoning_effort as configured
+	auto    string // Vito's choice when none is configured (Effort), for plain cleanups
 	rules   string // active cleanup rules; empty = Vito's own
 	app     string // the program dictated into, for the model; may be empty
 	http    *http.Client
@@ -409,7 +410,8 @@ func NewOpenAICleaner(cfg config.Cleanup) *OpenAICleaner {
 		key:     cfg.OpenAIKey,
 		model:   cfg.OpenAIModel,
 		name:    ProviderName(cfg),
-		effort:  Effort(cfg),
+		effort:  strings.TrimSpace(cfg.ReasoningEffort),
+		auto:    Effort(cfg),
 		rules:   activeRules(cfg),
 		app:     cfg.App,
 		http:    &http.Client{}, // the caller's context carries the timeout
@@ -450,7 +452,7 @@ func (c *OpenAICleaner) Clean(ctx context.Context, text, language string, correc
 		Model:           c.model,
 		Temperature:     0,
 		MaxTokens:       maxTokensFor(text),
-		ReasoningEffort: c.effort,
+		ReasoningEffort: c.effortFor(instruction),
 		Messages: []openAIMessage{
 			{Role: "system", Content: systemPromptWith(instruction, c.rules)},
 			{Role: "user", Content: buildUserPrompt(text, language, corrections, c.app)},
@@ -585,8 +587,19 @@ func stripThinking(s string) string {
 	return strings.TrimSpace(thinkBlock.ReplaceAllString(s, ""))
 }
 
-// Effort is the reasoning_effort sent: the configured one, and for gpt-oss on
-// Groq "low" when none is set. Measured on 40 real dictations: Groq's own
+// effortFor is the reasoning_effort for one call: the configured one, else
+// Vito's automatic choice — but only for a plain cleanup. A spoken command
+// ("Vito, vat samen") asks more of the model than tidying does, so it keeps
+// the provider's own default.
+func (c *OpenAICleaner) effortFor(instruction string) string {
+	if c.effort != "" || instruction != "" {
+		return c.effort
+	}
+	return c.auto
+}
+
+// Effort is the reasoning_effort sent for a cleanup: the configured one, and
+// for gpt-oss on Groq "low" when none is set. Measured on 40 real dictations: Groq's own
 // default (medium) took 1.69 s at the median, low 0.89 s, with the same
 // cleanup apart from a comma here and there — and low runs out of its token
 // budget less often. Choose "medium" for Groq's default.
