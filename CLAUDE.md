@@ -509,17 +509,14 @@ The build is not code-signed yet; when a certificate is available, wire
 `signtool` into `build-installer.ps1` (that is the real fix for AV false
 positives — metadata only softens the heuristic).
 
-## Code signing (SignPath Foundation)
+## File details and the installer's privacy page
 
-Vito is preparing for SignPath Foundation's free certificate (terms:
-signpath.org/terms). What that asks of the code, all in place:
-
-- **Metadata.** Every signed file carries product name `Vito` and the release
-  number as product version — `vito.exe` from `packaging/versioninfo.json`
-  (stamped by `build-installer.ps1`), the setup and its uninstaller from the
-  `VersionInfo*` lines in `vito.iss`. Keep the two in step; SignPath enforces
-  them. Copyright `Copyright (c) 2026 Vincent Blok`, as in `LICENSE`, also in
-  the macOS `Info.plist`.
+- **Metadata.** `vito.exe` and the setup carry product name `Vito` and the
+  release number as product version — `vito.exe` from
+  `packaging/versioninfo.json` (stamped by `build-installer.ps1`), the setup
+  and its uninstaller from the `VersionInfo*` lines in `vito.iss`. Keep the
+  two in step. Copyright `Copyright (c) 2026 Vincent Blok`, as in `LICENSE`,
+  also in the macOS `Info.plist`.
 - **Privacy and system changes shown during installation**: the setup's page
   after the folder page (`PrivacyCaption/Desc/Text` in `vito.iss`, one per
   installer language). Change it when Vito starts contacting anything new by
@@ -528,12 +525,9 @@ signpath.org/terms). What that asks of the code, all in place:
 - **No system change the user did not choose**: an installed copy leaves
   start-at-sign-in to the setup's checkbox (`installedBySetup` in `main.go`);
   the uninstaller removes the `vito://` key (`[Registry]`).
-- **Uninstall instructions** in the README; **"Code signing policy"** section
-  there too (team roles, privacy), linked from every release's notes.
 
-Not done yet, because it needs the accepted SignPath project: wiring the
-signing request into `release.yml` (sign `vito.exe` before the setup is
-compiled, then the setup; the uninstaller needs Inno's `SignTool`).
+SignPath Foundation's free certificate was refused (the project too little
+known); the downloads stay unsigned.
 
 The AppStream metainfo (AppImage and Flatpak) carries each release's notes:
 after publishing a release, run `python scripts/metainfo-releases.py` and

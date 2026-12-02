@@ -39,9 +39,8 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 VersionInfoVersion={#VerInfo}
-; The setup's own version resource. SignPath's signing policy requires every
-; signed file of a build to carry the same product name and product version,
-; so these match vito.exe's (packaging/versioninfo.json, stamped by
+; The setup's own version resource: the same product name and product version
+; as the program itself, so these match vito.exe's (packaging/versioninfo.json, stamped by
 ; build-installer.ps1): ProductName "Vito", ProductVersion the release number.
 ; Inno copies them onto the uninstaller too.
 VersionInfoProductName={#AppName}
@@ -257,7 +256,7 @@ Filename: "{app}\{#AppExe}"; Parameters: "autostart off"; Flags: runhidden; RunO
 
 [Code]
 // Before the tasks page: what Vito sends where, and what it changes on this
-// computer. SignPath's terms ask for both to be shown during installation.
+// computer, shown before anything is installed.
 procedure InitializeWizard();
 begin
   // A memo, not a plain message page: it scrolls, so no language overflows.
