@@ -16,6 +16,8 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"time"
@@ -294,12 +296,29 @@ func serve() error {
 	return <-srvErr
 }
 
+// installedBySetup reports whether this is a copy the Windows setup
+// installed (its uninstaller lies beside the executable).
+func installedBySetup() bool {
+	if runtime.GOOS != "windows" {
+		return false
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		return false
+	}
+	m, _ := filepath.Glob(filepath.Join(filepath.Dir(exe), "unins*.exe"))
+	return len(m) > 0
+}
+
 // firstRunSetup runs once, the very first time the daemon starts (no config
 // existed yet): it enables launch-at-login by default — so Vito is always ready
 // after that — and opens the settings page in the browser once the server is up,
 // so a fresh install lands the user on the interface instead of a silent tray.
 func firstRunSetup(cfg *config.Config, log *slog.Logger) {
-	if autostart.Supported() {
+	// A copy the Windows setup installed leaves this to the setup's own
+	// "Start Vito automatically" checkbox: turning it on here as well would
+	// overrule a user who unticked it.
+	if autostart.Supported() && !installedBySetup() {
 		if err := autostart.Set(true); err != nil {
 			log.Warn("could not enable autostart on first run", "err", err)
 		}

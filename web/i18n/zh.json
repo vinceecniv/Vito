@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "“自动”会让 Groq 上的 gpt-oss 少量思考：整理效果相同，速度约为 Groq 自身默认值（medium）的两倍。",
 "Beard": "胡子",
 "Stubble": "胡茬",
 "Goatee": "山羊胡",

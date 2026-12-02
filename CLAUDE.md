@@ -509,6 +509,30 @@ The build is not code-signed yet; when a certificate is available, wire
 `signtool` into `build-installer.ps1` (that is the real fix for AV false
 positives — metadata only softens the heuristic).
 
+## File details and the installer's privacy page
+
+- **Metadata.** `vito.exe` and the setup carry product name `Vito` and the
+  release number as product version — `vito.exe` from
+  `packaging/versioninfo.json` (stamped by `build-installer.ps1`), the setup
+  and its uninstaller from the `VersionInfo*` lines in `vito.iss`. Keep the
+  two in step. Copyright `Copyright (c) 2026 Vincent Blok`, as in `LICENSE`,
+  also in the macOS `Info.plist`.
+- **Privacy and system changes shown during installation**: the setup's page
+  after the folder page (`PrivacyCaption/Desc/Text` in `vito.iss`, one per
+  installer language). Change it when Vito starts contacting anything new by
+  itself or changes something new on the system — and the privacy page on
+  vito.talk with it.
+- **No system change the user did not choose**: an installed copy leaves
+  start-at-sign-in to the setup's checkbox (`installedBySetup` in `main.go`);
+  the uninstaller removes the `vito://` key (`[Registry]`).
+
+SignPath Foundation's free certificate was refused (the project too little
+known); the downloads stay unsigned.
+
+The AppStream metainfo (AppImage and Flatpak) carries each release's notes:
+after publishing a release, run `python scripts/metainfo-releases.py` and
+commit; `stamp-metainfo.sh` adds the release being built, linked to its notes.
+
 ## Releases (Linux)
 
 ```sh

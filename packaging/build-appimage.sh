@@ -39,10 +39,15 @@ CGO_ENABLED=1 go build -trimpath \
 # appimaged) read the version from — without it the version lives only in the
 # file name, and is gone once the file is renamed to Vito.AppImage.
 cp packaging/vito.desktop "$APPDIR/vito.desktop"
+echo "X-AppImage-Name=Vito" >> "$APPDIR/vito.desktop"
 echo "X-AppImage-Version=$VERSION" >> "$APPDIR/vito.desktop"
 cp "$APPDIR/vito.desktop" "$APPDIR/usr/share/applications/vito.desktop"
 cp web/icon-512.png "$APPDIR/usr/share/icons/hicolor/512x512/apps/vito.png"
 cp web/icon-512.png "$APPDIR/vito.png"
+# The licence travels with the binary (MIT asks for the notice), with the
+# fonts' OFL notices the interface embeds.
+install -Dm644 LICENSE "$APPDIR/usr/share/doc/vito/LICENSE"
+install -Dm644 web/fonts-licenses.txt "$APPDIR/usr/share/doc/vito/fonts-licenses.txt"
 # The metainfo filename must match the component id (io.github.vinceecniv.vito),
 # or appstreamcli — which appimagetool runs when present — fails validation.
 cp packaging/io.github.vinceecniv.vito.metainfo.xml "$APPDIR/usr/share/metainfo/io.github.vinceecniv.vito.metainfo.xml"

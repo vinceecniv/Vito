@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Аўтаматычна просіць gpt-oss на Groq думаць мала: тая ж ачыстка, прыкладна ўдвая хутчэй, чым стандарт самога Groq (medium).",
 "Switching to {build}, the current one keeps running until it is in…": "Пераключэнне на {build}, бягучая зборка працуе, пакуль новая не гатовая…",
 "Switching failed:": "Не ўдалося пераключыцца:",
 "Switching to {build}…": "Пераключэнне на {build}…",

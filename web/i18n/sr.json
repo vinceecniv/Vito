@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Аутоматски тражи од gpt-oss на Groq-у мало размишљања: исто чишћење, отприлике двоструко брже од Groq-ове подразумеване поставке (medium).",
 "Beard": "Brada",
 "Stubble": "Strnjika",
 "Goatee": "Kozja bradica",

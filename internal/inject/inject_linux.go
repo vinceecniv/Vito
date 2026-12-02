@@ -223,7 +223,7 @@ func readClipboardText() (string, bool) {
 
 // ReadClipboard returns the current clipboard text (best-effort), for voice
 // commands that operate on already-copied text.
-func ReadClipboard() (string, bool) { return readClipboardText() }
+func ReadClipboard() (string, bool) { restores.Wait(); return readClipboardText() }
 
 func checkTool(name string) error {
 	if _, err := exec.LookPath(name); err != nil {

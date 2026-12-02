@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "தானியங்கி Groq-இல் உள்ள gpt-oss-ஐக் குறைவாகச் சிந்திக்கச் சொல்கிறது: அதே சுத்தம், Groq-இன் சொந்த இயல்பை (medium) விட ஏறக்குறைய இரு மடங்கு வேகம்.",
 "Beard": "தாடி",
 "Stubble": "குட்டைத் தாடி",
 "Goatee": "ஆட்டுத் தாடி",

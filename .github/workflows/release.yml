@@ -254,6 +254,8 @@ jobs:
               for f in "${files[@]}"; do echo "    $(sum "$f")  $f"; done
               echo
               echo "Free, open-source, bring-your-own-key — no subscription. Setup guides at [vito.talk](https://vito.talk)."
+              echo
+              echo "[Privacy](https://vito.talk/privacy/)"
             } > notes.md
             gh release create "v$V" --draft --verify-tag --title "Vito $V" --notes-file notes.md
             echo "created draft release v$V"

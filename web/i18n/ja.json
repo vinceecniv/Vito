@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "自動では Groq の gpt-oss に思考を少なめ(low)にするよう指示します。整形結果は同じで、Groq 自身の既定値(medium)の約2倍の速さです。",
 "Beard": "ひげ",
 "Stubble": "無精ひげ",
 "Goatee": "やぎひげ",

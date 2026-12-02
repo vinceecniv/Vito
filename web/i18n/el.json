@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Το Αυτόματο ζητά από το gpt-oss στο Groq λίγη σκέψη: ίδιος καθαρισμός, περίπου διπλάσια ταχύτητα από την προεπιλογή του ίδιου του Groq (medium).",
 "Beard": "Γένια",
 "Stubble": "Αξύριστο",
 "Goatee": "Μούσι",

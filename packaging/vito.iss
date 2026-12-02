@@ -28,7 +28,8 @@
 ; it is clearly distinct from the "Vito" shortcut that opens Vito's window.
 #define AppTrayName "Vito Tray"
 #define AppPublisher "Vincent Blok"
-#define AppURL "https://github.com/vinceecniv/vito"
+#define AppCopyright "Copyright (c) 2026 Vincent Blok"
+#define AppURL "https://vito.talk"
 #define AppExe "vito.exe"
 
 [Setup]
@@ -38,10 +39,23 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 VersionInfoVersion={#VerInfo}
+; The setup's own version resource: the same product name and product version
+; as the program itself, so these match vito.exe's (packaging/versioninfo.json, stamped by
+; build-installer.ps1): ProductName "Vito", ProductVersion the release number.
+; Inno copies them onto the uninstaller too.
+VersionInfoProductName={#AppName}
+VersionInfoProductVersion={#VerInfo}
+VersionInfoProductTextVersion={#AppVersion}
+VersionInfoTextVersion={#AppVersion}
+VersionInfoCompany={#AppPublisher}
+VersionInfoDescription={#AppName} Setup
+VersionInfoCopyright={#AppCopyright}
+VersionInfoOriginalFileName=Vito-Setup-{#AppVersion}.exe
+AppCopyright={#AppCopyright}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
-AppSupportURL={#AppURL}
-AppUpdatesURL={#AppURL}/releases
+AppSupportURL=https://github.com/vinceecniv/Vito/issues
+AppUpdatesURL=https://github.com/vinceecniv/Vito/releases
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -92,6 +106,9 @@ en.RunVito=Start Vito now
 en.OpenUI=Open the Vito interface
 en.QuitFailed=Vito is running and could not be closed automatically. Please quit it from the tray icon and try again.
 en.RemoveDataDesc=Vito keeps your settings, dictionary, history and recordings in your user profile.%n%nDelete them as well?
+en.PrivacyCaption=Privacy and your system
+en.PrivacyDesc=What Vito sends, and what it changes on this computer.
+en.PrivacyText=Vito has no account and no telemetry. Your settings, dictionary, history and recordings stay on this computer.%n%nYour voice goes only to the speech recognition you choose: a local engine keeps it on this computer; a cloud service you add receives it directly, with your own key.%n%nBy itself Vito contacts only GitHub (to check for updates) and vito.talk (for interface updates) — both stop when you turn off Settings → General → Check for updates — and frankfurter.app for the dollar–euro rate while costs are shown in euros. These requests carry no text or audio.%n%nOn this computer Vito adds Start menu shortcuts, registers vito:// links so its web app can start it, and starts at sign-in if you tick that on the next page. The uninstaller removes all of it.%n%nFull privacy policy: https://vito.talk/privacy/
 
 nl.AppTagline=Voice In, Text Out — druk een sneltoets, spreek, en je woorden worden als schone tekst geplakt.
 nl.TaskDesktop=Snelkoppeling op het &bureaublad maken
@@ -100,6 +117,9 @@ nl.RunVito=Vito nu starten
 nl.OpenUI=De Vito-interface openen
 nl.QuitFailed=Vito draait nog en kon niet automatisch worden afgesloten. Sluit hem af via het systeemvak-icoon en probeer het opnieuw.
 nl.RemoveDataDesc=Vito bewaart je instellingen, woordenboek, geschiedenis en opnames in je gebruikersprofiel.%n%nDeze ook verwijderen?
+nl.PrivacyCaption=Privacy en je systeem
+nl.PrivacyDesc=Wat Vito verstuurt, en wat het op deze computer verandert.
+nl.PrivacyText=Vito heeft geen account en geen telemetrie. Je instellingen, woordenboek, geschiedenis en opnames blijven op deze computer.%n%nJe stem gaat alleen naar de spraakherkenning die jij kiest: een lokale engine houdt hem op deze computer; een clouddienst die je toevoegt krijgt hem rechtstreeks, met je eigen sleutel.%n%nUit zichzelf maakt Vito alleen contact met GitHub (om op updates te controleren) en vito.talk (voor interface-updates) — beide stoppen als je Instellingen → Algemeen → Controleren op updates uitzet — en met frankfurter.app voor de koers dollar–euro zolang kosten in euro's worden getoond. Deze verzoeken bevatten geen tekst of audio.%n%nOp deze computer maakt Vito snelkoppelingen in het Startmenu, registreert het vito://-links zodat de web-app het kan starten, en start het bij het aanmelden als je dat op de volgende pagina aanvinkt. Het verwijderprogramma haalt dat allemaal weer weg.%n%nVolledige privacyverklaring: https://vito.talk/nl/privacy/
 
 de.AppTagline=Voice In, Text Out — Tastenkürzel drücken, sprechen, und der saubere Text wird eingefügt.
 de.TaskDesktop=&Desktop-Verknüpfung erstellen
@@ -108,6 +128,9 @@ de.RunVito=Vito jetzt starten
 de.OpenUI=Vito-Oberfläche öffnen
 de.QuitFailed=Vito läuft und konnte nicht automatisch beendet werden. Bitte über das Infobereich-Symbol beenden und erneut versuchen.
 de.RemoveDataDesc=Vito speichert Einstellungen, Wörterbuch, Verlauf und Aufnahmen in Ihrem Benutzerprofil.%n%nSollen diese ebenfalls gelöscht werden?
+de.PrivacyCaption=Datenschutz und Ihr System
+de.PrivacyDesc=Was Vito sendet und was es auf diesem Computer ändert.
+de.PrivacyText=Vito hat kein Konto und keine Telemetrie. Ihre Einstellungen, Ihr Wörterbuch, Ihr Verlauf und Ihre Aufnahmen bleiben auf diesem Computer.%n%nIhre Stimme geht nur an die Spracherkennung, die Sie wählen: Eine lokale Engine behält sie auf diesem Computer; ein Cloud-Dienst, den Sie hinzufügen, erhält sie direkt, mit Ihrem eigenen Schlüssel.%n%nVon sich aus kontaktiert Vito nur GitHub (Suche nach Updates) und vito.talk (Oberflächen-Updates) — beides endet, wenn Sie Einstellungen → Allgemein → Nach Updates suchen ausschalten — sowie frankfurter.app für den Dollar-Euro-Kurs, solange Kosten in Euro angezeigt werden. Diese Anfragen enthalten weder Text noch Audio.%n%nAuf diesem Computer legt Vito Startmenü-Verknüpfungen an, registriert vito://-Links, damit seine Web-App es starten kann, und startet bei der Anmeldung, wenn Sie das auf der nächsten Seite ankreuzen. Die Deinstallation entfernt all das wieder.%n%nVollständige Datenschutzerklärung: https://vito.talk/de/privacy/
 
 fr.AppTagline=Voice In, Text Out — appuyez sur un raccourci, parlez, et votre texte est collé au propre.
 fr.TaskDesktop=Créer un raccourci sur le &Bureau
@@ -116,6 +139,9 @@ fr.RunVito=Lancer Vito maintenant
 fr.OpenUI=Ouvrir l'interface de Vito
 fr.QuitFailed=Vito est en cours d'exécution et n'a pas pu être fermé automatiquement. Quittez-le depuis l'icône de la zone de notification, puis réessayez.
 fr.RemoveDataDesc=Vito conserve vos réglages, votre dictionnaire, votre historique et vos enregistrements dans votre profil utilisateur.%n%nLes supprimer également ?
+fr.PrivacyCaption=Confidentialité et votre système
+fr.PrivacyDesc=Ce que Vito envoie, et ce qu'il modifie sur cet ordinateur.
+fr.PrivacyText=Vito n'a ni compte ni télémétrie. Vos réglages, votre dictionnaire, votre historique et vos enregistrements restent sur cet ordinateur.%n%nVotre voix ne va qu'à la reconnaissance vocale que vous choisissez : un moteur local la garde sur cet ordinateur ; un service cloud que vous ajoutez la reçoit directement, avec votre propre clé.%n%nDe lui-même, Vito ne contacte que GitHub (recherche de mises à jour) et vito.talk (mises à jour de l'interface) — les deux cessent si vous désactivez Paramètres → Général → Rechercher des mises à jour — ainsi que frankfurter.app pour le taux dollar-euro tant que les coûts sont affichés en euros. Ces requêtes ne contiennent ni texte ni audio.%n%nSur cet ordinateur, Vito ajoute des raccourcis au menu Démarrer, enregistre les liens vito:// pour que son application web puisse le lancer, et démarre à l'ouverture de session si vous le cochez à la page suivante. La désinstallation retire tout cela.%n%nPolitique de confidentialité complète : https://vito.talk/fr/privacy/
 
 es.AppTagline=Voice In, Text Out — pulsa un atajo, habla, y tu texto se pega ya limpio.
 es.TaskDesktop=Crear un acceso directo en el &escritorio
@@ -124,6 +150,9 @@ es.RunVito=Iniciar Vito ahora
 es.OpenUI=Abrir la interfaz de Vito
 es.QuitFailed=Vito está en ejecución y no se pudo cerrar automáticamente. Ciérralo desde el icono del área de notificación e inténtalo de nuevo.
 es.RemoveDataDesc=Vito guarda tus ajustes, diccionario, historial y grabaciones en tu perfil de usuario.%n%n¿Eliminarlos también?
+es.PrivacyCaption=Privacidad y tu sistema
+es.PrivacyDesc=Qué envía Vito y qué cambia en este equipo.
+es.PrivacyText=Vito no tiene cuenta ni telemetría. Tus ajustes, diccionario, historial y grabaciones se quedan en este equipo.%n%nTu voz solo va al reconocimiento de voz que elijas: un motor local la mantiene en este equipo; un servicio en la nube que añadas la recibe directamente, con tu propia clave.%n%nPor sí mismo, Vito solo contacta con GitHub (para buscar actualizaciones) y vito.talk (actualizaciones de la interfaz) —ambos se detienen si desactivas Ajustes → General → Buscar actualizaciones— y con frankfurter.app para el cambio dólar-euro mientras los costes se muestran en euros. Estas solicitudes no llevan texto ni audio.%n%nEn este equipo, Vito añade accesos directos al menú Inicio, registra los enlaces vito:// para que su aplicación web pueda iniciarlo y se inicia al iniciar sesión si lo marcas en la página siguiente. El desinstalador lo quita todo.%n%nPolítica de privacidad completa: https://vito.talk/es/privacy/
 
 it.AppTagline=Voice In, Text Out — premi una scorciatoia, parla, e il testo pulito viene incollato.
 it.TaskDesktop=Crea un collegamento sul &desktop
@@ -132,6 +161,9 @@ it.RunVito=Avvia Vito adesso
 it.OpenUI=Apri l'interfaccia di Vito
 it.QuitFailed=Vito è in esecuzione e non è stato possibile chiuderlo automaticamente. Chiudilo dall'icona nell'area di notifica e riprova.
 it.RemoveDataDesc=Vito conserva impostazioni, dizionario, cronologia e registrazioni nel tuo profilo utente.%n%nEliminarli anche?
+it.PrivacyCaption=Privacy e il tuo sistema
+it.PrivacyDesc=Cosa invia Vito e cosa modifica su questo computer.
+it.PrivacyText=Vito non ha account né telemetria. Impostazioni, dizionario, cronologia e registrazioni restano su questo computer.%n%nLa tua voce va solo al riconoscimento vocale che scegli: un motore locale la tiene su questo computer; un servizio cloud che aggiungi la riceve direttamente, con la tua chiave.%n%nDi sua iniziativa Vito contatta solo GitHub (per cercare aggiornamenti) e vito.talk (aggiornamenti dell'interfaccia) — entrambi si fermano se disattivi Impostazioni → Generale → Controlla aggiornamenti — e frankfurter.app per il cambio dollaro-euro finché i costi sono mostrati in euro. Queste richieste non contengono testo né audio.%n%nSu questo computer Vito aggiunge collegamenti nel menu Start, registra i link vito:// perché la sua web app possa avviarlo, e si avvia all'accesso se lo spunti nella pagina successiva. Il programma di disinstallazione rimuove tutto.%n%nInformativa sulla privacy completa: https://vito.talk/it/privacy/
 
 pt.AppTagline=Voice In, Text Out — prima um atalho, fale, e o texto é colado já limpo.
 pt.TaskDesktop=Criar um atalho no &ambiente de trabalho
@@ -140,6 +172,9 @@ pt.RunVito=Iniciar o Vito agora
 pt.OpenUI=Abrir a interface do Vito
 pt.QuitFailed=O Vito está em execução e não foi possível fechá-lo automaticamente. Feche-o pelo ícone da área de notificação e tente novamente.
 pt.RemoveDataDesc=O Vito guarda as suas definições, dicionário, histórico e gravações no seu perfil de utilizador.%n%nEliminar também?
+pt.PrivacyCaption=Privacidade e o seu sistema
+pt.PrivacyDesc=O que o Vito envia e o que altera neste computador.
+pt.PrivacyText=O Vito não tem conta nem telemetria. As suas definições, dicionário, histórico e gravações ficam neste computador.%n%nA sua voz só vai para o reconhecimento de voz que escolher: um motor local mantém-na neste computador; um serviço na nuvem que adicionar recebe-a diretamente, com a sua própria chave.%n%nPor si só, o Vito só contacta o GitHub (para procurar atualizações) e o vito.talk (atualizações da interface) — ambos param se desativar Definições → Geral → Procurar atualizações — e o frankfurter.app para a taxa dólar-euro enquanto os custos são mostrados em euros. Estes pedidos não contêm texto nem áudio.%n%nNeste computador, o Vito adiciona atalhos ao menu Iniciar, regista as ligações vito:// para que a sua aplicação web o possa iniciar e arranca ao iniciar sessão se o assinalar na página seguinte. O desinstalador remove tudo isso.%n%nPolítica de privacidade completa: https://vito.talk/pt/privacy/
 
 pl.AppTagline=Voice In, Text Out — naciśnij skrót, mów, a gotowy tekst zostanie wklejony.
 pl.TaskDesktop=Utwórz skrót na &pulpicie
@@ -148,6 +183,9 @@ pl.RunVito=Uruchom Vito teraz
 pl.OpenUI=Otwórz interfejs Vito
 pl.QuitFailed=Vito jest uruchomiony i nie udało się go zamknąć automatycznie. Zamknij go z ikony w zasobniku systemowym i spróbuj ponownie.
 pl.RemoveDataDesc=Vito przechowuje ustawienia, słownik, historię i nagrania w Twoim profilu użytkownika.%n%nUsunąć je również?
+pl.PrivacyCaption=Prywatność i Twój system
+pl.PrivacyDesc=Co Vito wysyła i co zmienia na tym komputerze.
+pl.PrivacyText=Vito nie ma konta ani telemetrii. Twoje ustawienia, słownik, historia i nagrania zostają na tym komputerze.%n%nTwój głos trafia tylko do wybranego przez Ciebie rozpoznawania mowy: silnik lokalny zatrzymuje go na tym komputerze; dodana przez Ciebie usługa w chmurze otrzymuje go bezpośrednio, z Twoim własnym kluczem.%n%nSam z siebie Vito łączy się tylko z GitHubem (sprawdzanie aktualizacji) i vito.talk (aktualizacje interfejsu) — oba ustają, gdy wyłączysz Ustawienia → Ogólne → Sprawdź aktualizacje — oraz z frankfurter.app po kurs dolara do euro, dopóki koszty są pokazywane w euro. Te żądania nie zawierają tekstu ani dźwięku.%n%nNa tym komputerze Vito dodaje skróty w menu Start, rejestruje linki vito://, aby jego aplikacja webowa mogła go uruchomić, i uruchamia się przy logowaniu, jeśli zaznaczysz to na następnej stronie. Dezinstalator usuwa to wszystko.%n%nPełna polityka prywatności: https://vito.talk/pl/privacy/
 
 ru.AppTagline=Voice In, Text Out — нажмите сочетание клавиш, говорите, и готовый текст будет вставлен.
 ru.TaskDesktop=Создать ярлык на &рабочем столе
@@ -156,6 +194,9 @@ ru.RunVito=Запустить Vito сейчас
 ru.OpenUI=Открыть интерфейс Vito
 ru.QuitFailed=Vito запущен и не удалось закрыть его автоматически. Закройте его через значок в области уведомлений и повторите попытку.
 ru.RemoveDataDesc=Vito хранит настройки, словарь, историю и записи в вашем профиле пользователя.%n%nУдалить их тоже?
+ru.PrivacyCaption=Конфиденциальность и ваша система
+ru.PrivacyDesc=Что Vito отправляет и что меняет на этом компьютере.
+ru.PrivacyText=У Vito нет учётной записи и телеметрии. Ваши настройки, словарь, история и записи остаются на этом компьютере.%n%nВаш голос попадает только в выбранную вами систему распознавания речи: локальный движок оставляет его на этом компьютере; добавленный вами облачный сервис получает его напрямую, с вашим собственным ключом.%n%nСам по себе Vito обращается только к GitHub (проверка обновлений) и vito.talk (обновления интерфейса) — оба отключаются параметром Настройки → Общие → Проверить обновления — и к frankfurter.app за курсом доллара к евро, пока расходы показываются в евро. Эти запросы не содержат ни текста, ни звука.%n%nНа этом компьютере Vito добавляет ярлыки в меню «Пуск», регистрирует ссылки vito://, чтобы его веб-приложение могло его запустить, и запускается при входе в систему, если вы отметите это на следующей странице. Программа удаления убирает всё это.%n%nПолная политика конфиденциальности: https://vito.talk/privacy/
 
 ja.AppTagline=Voice In, Text Out — ショートカットキーを押して話すと、整えられたテキストが貼り付けられます。
 ja.TaskDesktop=デスクトップにショートカットを作成する(&D)
@@ -164,6 +205,9 @@ ja.RunVito=Vito を今すぐ起動する
 ja.OpenUI=Vito のインターフェイスを開く
 ja.QuitFailed=Vito が実行中で、自動的に終了できませんでした。通知領域のアイコンから終了して、もう一度お試しください。
 ja.RemoveDataDesc=Vito は設定・辞書・履歴・録音をユーザープロファイルに保存しています。%n%nこれらも削除しますか？
+ja.PrivacyCaption=プライバシーとシステムへの変更
+ja.PrivacyDesc=Vito が送信するものと、このコンピューターで変更するもの。
+ja.PrivacyText=Vito にはアカウントもテレメトリもありません。設定、辞書、履歴、録音はこのコンピューターに保存されます。%n%nあなたの声は、あなたが選んだ音声認識にだけ送られます。ローカルエンジンならこのコンピューターから出ません。追加したクラウドサービスは、あなた自身のキーで直接受け取ります。%n%nVito が自ら接続するのは、GitHub（更新の確認）と vito.talk（インターフェースの更新）— どちらも「設定 → 全般 → 更新を確認」をオフにすると止まります — と、費用をユーロで表示している間のドル・ユーロ相場のための frankfurter.app だけです。これらの通信にテキストや音声は含まれません。%n%nこのコンピューターでは、スタートメニューにショートカットを追加し、Web アプリから起動できるよう vito:// リンクを登録し、次のページでチェックした場合はサインイン時に起動します。アンインストーラーはこれらをすべて削除します。%n%nプライバシーポリシー全文: https://vito.talk/ja/privacy/
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:TaskDesktop}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -178,6 +222,11 @@ Source: "vito.ico";          DestDir: "{app}"; Flags: ignoreversion
 ; shortcut, "{cm:OpenUI}.url", named in whichever language that setup ran in.
 ; It is the only .url Vito ever put in its group; "Vito" replaces it.
 Type: files; Name: "{group}\*.url"
+
+[Registry]
+; vito:// is registered by Vito itself at every start (cmd/vito/protocol_windows.go);
+; listed here only so the uninstaller removes it.
+Root: HKCU; Subkey: "Software\Classes\vito"; Flags: uninsdeletekey dontcreatekey
 
 [Icons]
 Name: "{group}\{#AppTrayName}";                Filename: "{app}\{#AppExe}"; Parameters: "serve"; IconFilename: "{app}\vito.ico"; Comment: "{cm:AppTagline}"
@@ -206,6 +255,15 @@ Filename: "{app}\{#AppExe}"; Parameters: "quit"; Flags: runhidden; RunOnceId: "Q
 Filename: "{app}\{#AppExe}"; Parameters: "autostart off"; Flags: runhidden; RunOnceId: "AutostartOff"
 
 [Code]
+// Before the tasks page: what Vito sends where, and what it changes on this
+// computer, shown before anything is installed.
+procedure InitializeWizard();
+begin
+  // A memo, not a plain message page: it scrolls, so no language overflows.
+  CreateOutputMsgMemoPage(wpSelectDir, CustomMessage('PrivacyCaption'),
+    CustomMessage('PrivacyDesc'), '', CustomMessage('PrivacyText'));
+end;
+
 function VitoRunning(): Boolean;
 var
   ResultCode: Integer;

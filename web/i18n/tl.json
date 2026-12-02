@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Ang Awtomatiko ay humihiling sa gpt-oss sa Groq na mag-isip nang kaunti: parehong paglilinis, mga dalawang beses na mas mabilis kaysa sa sariling default ng Groq (medium).",
 "Beard": "Balbas",
 "Stubble": "Maikling balbas",
 "Goatee": "Balbas-kambing",

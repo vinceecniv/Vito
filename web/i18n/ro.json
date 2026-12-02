@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automat îi cere lui gpt-oss pe Groq să gândească puțin: aceeași curățare, de aproximativ două ori mai rapidă decât valoarea implicită a Groq (medium).",
 "Beard": "Barbă",
 "Stubble": "Barbă nerasă",
 "Goatee": "Barbișon",

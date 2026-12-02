@@ -42,8 +42,7 @@ func injectHere(cfg config.Injection, mode Mode, text string) error {
 			return err
 		}
 		if cfg.RestoreClipboard && prevOK {
-			time.Sleep(time.Duration(cfg.RestoreDelayMS) * time.Millisecond)
-			_ = setClipboardText(prev) // best effort
+			restoreLater(cfg.RestoreDelayMS, text, prev, getClipboardText, setClipboardText)
 		}
 		return nil
 	}
@@ -206,7 +205,7 @@ func globalPtr(p uintptr) unsafe.Pointer { return *(*unsafe.Pointer)(unsafe.Poin
 
 // ReadClipboard returns the current clipboard text (best-effort), for voice
 // commands that operate on already-copied text.
-func ReadClipboard() (string, bool) { return getClipboardText() }
+func ReadClipboard() (string, bool) { restores.Wait(); return getClipboardText() }
 
 func getClipboardText() (string, bool) {
 	if r, _, _ := procIsClipboardFormatAvail.Call(cfUnicodeText); r == 0 {

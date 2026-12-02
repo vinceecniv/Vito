@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "આપોઆપ Groq પર gpt-oss ને ઓછું વિચારવા કહે છે: એ જ સફાઈ, Groq ના પોતાના ડિફૉલ્ટ (medium) કરતાં લગભગ બમણી ઝડપી.",
 "Beard": "દાઢી",
 "Stubble": "આછી દાઢી",
 "Goatee": "બકરી દાઢી",

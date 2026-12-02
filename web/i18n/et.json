@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automaatne palub Groqi gpt-ossil vähe mõelda: sama puhastus, umbes kaks korda kiirem kui Groqi enda vaikeväärtus (medium).",
 "Beard": "Habe",
 "Stubble": "Habetüügas",
 "Goatee": "Kitsehabe",

@@ -556,9 +556,12 @@ func Default() *Config {
 			// The Anthropic model stays filled in case they switch providers.
 			Provider:      "openai",
 			OpenAIBaseURL: "https://api.groq.com/openai/v1",
-			OpenAIModel:   "openai/gpt-oss-120b",
-			OpenAIPreset:  "groq",
-			Model:         "claude-haiku-4-5",
+			// gpt-oss-20b at low thinking (cleanup.Effort): measured on 40 real
+			// dictations at 0.39 s against 0.89 s for 120b at low and 1.69 s for
+			// 120b at Groq's default, with the same cleanup apart from punctuation.
+			OpenAIModel:  "openai/gpt-oss-20b",
+			OpenAIPreset: "groq",
+			Model:        "claude-haiku-4-5",
 			// Generous on purpose: hitting the timeout means you pay for the
 			// tokens and still get the raw transcript, so waiting a moment
 			// longer beats giving up on a call that was nearly done.

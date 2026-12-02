@@ -10,11 +10,12 @@
   },
   "StringFileInfo": {
     "CompanyName": "Vincent Blok",
+    "Comments": "Free, open-source voice dictation — https://vito.talk",
     "ProductName": "Vito",
-    "FileDescription": "Vito — voice dictation (Voice In, Text Out)",
+    "FileDescription": "Vito — voice dictation",
     "InternalName": "vito",
     "OriginalFilename": "vito.exe",
-    "LegalCopyright": "© Vincent Blok",
+    "LegalCopyright": "Copyright (c) 2026 Vincent Blok",
     "FileVersion": "2026.7.1",
     "ProductVersion": "2026.7.1"
   },

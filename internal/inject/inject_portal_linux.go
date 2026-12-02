@@ -245,8 +245,7 @@ func portalInject(cfg config.Injection, mode Mode, text string) error {
 			return err
 		}
 		if cfg.RestoreClipboard && prevOK {
-			time.Sleep(time.Duration(cfg.RestoreDelayMS) * time.Millisecond)
-			_ = copyText(prev) // best effort
+			restoreLater(cfg.RestoreDelayMS, text, prev, readClipboardText, copyText)
 		}
 		return nil
 	}

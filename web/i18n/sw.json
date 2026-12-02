@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Otomatiki huomba gpt-oss kwenye Groq ifikiri kidogo: usafishaji uleule, takriban mara mbili kwa kasi kuliko chaguo-msingi la Groq lenyewe (medium).",
 "Beard": "Ndevu",
 "Stubble": "Ndevu fupi",
 "Goatee": "Kidevu cha mbuzi",

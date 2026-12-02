@@ -141,6 +141,9 @@ type session struct {
 	// heard is the last partial transcript (a string), shown with a cancelled
 	// dictation kept for restoring.
 	heard atomic.Value
+	// heardAt is the UnixMilli of the last change to heard: the start of the
+	// pause the dictation ended in (speculation probe, speculate.go).
+	heardAt atomic.Int64
 	// restored: a cancelled dictation brought back (kept.go). Its recording is
 	// over and its stream gone; finish transcribes the kept audio file.
 	restored bool
@@ -191,6 +194,7 @@ type Daemon struct {
 	micTesting bool
 
 	mediaMu  sync.Mutex
+	mediaWG  sync.WaitGroup // restores still running in the background (finish)
 	curMedia *media.Session // active media suppression, tracked for shutdown restore
 
 	player      *audio.Player // plays kept recordings back on the configured device
@@ -399,6 +403,7 @@ func (d *Daemon) Shutdown() {
 	_ = d.Cancel() // restores + tears down when recording
 	d.dropKept()
 	d.restoreMedia() // catch the brief stop→finish window, or any leftover
+	d.mediaWG.Wait() // and a restore finish started, before the process ends
 	if d.local != nil {
 		d.local.Stop() // the sidecar has no reason to outlive us
 	}
@@ -760,6 +765,10 @@ func (d *Daemon) start() error {
 	}
 	// Which program the text will go to: the one with the keyboard now.
 	go func() { s.appCh <- frontapp.Current() }()
+	// The cleanup service's connection opens while the user speaks.
+	if cfg.Cleanup.Enabled && cleanup.Configured(cfg.Cleanup) {
+		go cleanup.Warm(cfg.Cleanup)
+	}
 
 	// Duck (or pause) any playing music/video for the duration of the
 	// recording. This runs in the background (see media.Start) so it adds no
@@ -774,6 +783,7 @@ func (d *Daemon) start() error {
 		if p := strings.TrimSpace(partial); p != "" && p != lastPartial {
 			lastPartial = p
 			s.heard.Store(p)
+			s.heardAt.Store(time.Now().UnixMilli())
 			s.lastActivity.Store(time.Now().UnixMilli())
 			s.spoke.Store(true)
 		}
@@ -1169,7 +1179,15 @@ func (d *Daemon) finish(s *session) {
 
 	if !s.restored {
 		s.capture.Stop()
-		d.restoreMedia() // recording is over — bring the music back right away
+		// Recording is over: bring the music back right away, beside the
+		// transcript's finish rather than before it (the unduck goes through
+		// COM and first waits for the duck that began the recording).
+		d.mediaMu.Lock()
+		m := d.curMedia
+		d.curMedia = nil
+		d.mediaMu.Unlock()
+		d.mediaWG.Add(1)
+		go func() { defer d.mediaWG.Done(); m.Restore() }()
 		close(s.chunks)
 		s.consumers.Wait()
 		if err := s.spool.Close(); err != nil {
@@ -1238,6 +1256,7 @@ func (d *Daemon) finish(s *session) {
 	}
 
 	raw := strings.TrimSpace(text)
+	sttText := raw // as recognised, for the speculation probe
 	if raw == "" {
 		d.takePendingCmd() // an empty follow-up drops any command that was armed
 		d.setIdle(func(st *Status) { st.LastPreview = "" })
@@ -1404,6 +1423,9 @@ func (d *Daemon) finish(s *session) {
 		SttFinal:  sttDone.Sub(stopAt),
 		Cleanup:   cleanupDone.Sub(sttDone),
 		Injected:  injected.Sub(stopAt),
+	}
+	if cleanUsage.OutputTokens > 0 && !cleanupFailed && instruction == "" {
+		probeSpeculation(s, stopAt, sttText, timings)
 	}
 	// A kept recording is named after the history entry it belongs to, so the id
 	// is minted here rather than by the store.
