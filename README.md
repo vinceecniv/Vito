@@ -660,16 +660,16 @@ something else, and yes — charge for it if you like. Keep the copyright notice
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
+Vito's Windows downloads are not code-signed yet; a certificate is being arranged. Until then, check a
+download against the `.sha256` published beside it. This is the policy the signing will follow.
 
-- **What is signed:** the Windows program `vito.exe` and its installer `Vito-Setup-<version>.exe`, both built
+- **What will be signed:** the Windows program `vito.exe` and its installer `Vito-Setup-<version>.exe`, both built
   from this repository by the [Release workflow](.github/workflows/release.yml) on GitHub's runners. Nothing
   built elsewhere, and no third-party binaries, are signed. Every signed file carries the product name
   *Vito* and the release's version number.
 - **Committers and reviewers:** [Vincent Blok](https://github.com/vinceecniv) — the maintainer; changes from
   anyone else arrive as pull requests and are reviewed before they are merged.
-- **Approvers:** [Vincent Blok](https://github.com/vinceecniv) — every signing request is approved by hand.
+- **Approvers:** [Vincent Blok](https://github.com/vinceecniv) — every signing request will be approved by hand.
 - **Privacy:** Vito sends your voice and text only to the services you configure. By itself it contacts
   GitHub and vito.talk for updates (off with *Check for updates*) and frankfurter.app for the dollar–euro
   rate while costs are shown in euros — never with text or audio. The installer shows this before it
@@ -678,7 +678,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
   ticked in the installer. The uninstaller removes all of them.
 - **Uninstalling:** see [Uninstalling](#uninstalling).
 
-All team members use multi-factor authentication for GitHub and SignPath.
+All team members use multi-factor authentication for GitHub and for the signing service.
 
 ---
 
