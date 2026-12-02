@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "자동은 Groq의 gpt-oss에 생각을 짧게(low) 하도록 요청합니다. 정리 결과는 같고, Groq 자체 기본값(medium)보다 약 두 배 빠릅니다.",
 "Beard": "수염",
 "Stubble": "까칠한 수염",
 "Goatee": "염소수염",

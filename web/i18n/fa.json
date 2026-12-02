@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "حالت خودکار از gpt-oss در Groq می‌خواهد کم فکر کند: همان پاک‌سازی، حدود دو برابر سریع‌تر از پیش‌فرض خود Groq (medium).",
 "Beard": "ریش",
 "Stubble": "ته‌ریش",
 "Goatee": "ریش بزی",

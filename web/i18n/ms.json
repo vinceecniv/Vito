@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automatik meminta gpt-oss di Groq berfikir sedikit: pembersihan yang sama, kira-kira dua kali lebih pantas daripada lalai Groq sendiri (medium).",
 "Beard": "Janggut",
 "Stubble": "Janggut tunggul",
 "Goatee": "Janggut kambing",

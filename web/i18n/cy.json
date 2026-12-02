@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Mae Awtomatig yn gofyn i gpt-oss ar Groq feddwl ychydig: yr un glanhau, tua dwywaith mor gyflym â rhagosodiad Groq ei hun (medium).",
 "Switching to {build}, the current one keeps running until it is in…": "Yn newid i {build}; mae'r un presennol yn dal i redeg nes bydd yn barod…",
 "Switching failed:": "Methodd y newid:",
 "Switching to {build}…": "Yn newid i {build}…",

@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automàtic demana a gpt-oss a Groq que pensi poc: la mateixa neteja, aproximadament el doble de ràpida que el valor per defecte de Groq (medium).",
 "Switching to {build}, the current one keeps running until it is in…": "Canviant a {build}; l'actual continua funcionant fins que estigui a punt…",
 "Switching failed:": "El canvi ha fallat:",
 "Switching to {build}…": "Canviant a {build}…",

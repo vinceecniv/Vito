@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "স্বয়ংক্রিয় মোড Groq-এ gpt-oss-কে কম চিন্তা করতে বলে: একই পরিষ্কার, Groq-এর নিজস্ব ডিফল্টের (medium) চেয়ে প্রায় দ্বিগুণ দ্রুত।",
 "Switching to {build}, the current one keeps running until it is in…": "{build}-এ বদলানো হচ্ছে, সেটি তৈরি না হওয়া পর্যন্ত বর্তমানটি চলতে থাকবে…",
 "Switching failed:": "বদলানো ব্যর্থ:",
 "Switching to {build}…": "{build}-এ বদলানো হচ্ছে…",

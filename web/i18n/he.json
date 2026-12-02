@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "אוטומטי מבקש מ-gpt-oss ב-Groq לחשוב מעט: אותו ניקוי, בערך פי שניים מהר יותר מברירת המחדל של Groq עצמה (medium).",
 "Beard": "זקן",
 "Stubble": "זיפים",
 "Goatee": "זקן תיש",

@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automaticky žádá gpt-oss na Groqu o krátké přemýšlení: stejné vyčištění, zhruba dvakrát rychlejší než výchozí nastavení Groqu (medium).",
 "Switching to {build}, the current one keeps running until it is in…": "Přepínání na {build}, současné sestavení běží, dokud nové nebude připravené…",
 "Switching failed:": "Přepnutí selhalo:",
 "Switching to {build}…": "Přepínání na {build}…",

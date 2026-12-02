@@ -1,5 +1,6 @@
 {
 "strings": {
+"Automatic asks gpt-oss on Groq for low thinking: the same cleanup, about twice as fast as Groq's own default (medium).": "Automatikoak gutxi pentsatzeko eskatzen dio Groq-eko gpt-oss-i: garbiketa bera, Groq-en lehenetsitakoa (medium) baino bi aldiz azkarrago gutxi gorabehera.",
 "Beard": "Bizarra",
 "Stubble": "Hiru eguneko bizarra",
 "Goatee": "Ahuntz-bizarra",
